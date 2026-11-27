@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v7 — pre-token launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>Token Radar <span class="vtag">v7</span></h1>
+      <p class="lede">Which unlaunched protocol is worth farming next — ranked by implied launch value, priced from the snapshot itself.</p>
+    </div>
+    <div class="masthead-meta">
+      <div><span class="k">Snapshot</span><span class="v" id="m-asof">—</span></div>
+      <div><span class="k">Board</span><span class="v" id="m-rows">—</span></div>
+      <div><span class="k">Watchlist</span><span class="v" id="m-watch">—</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="strip" id="stats" aria-label="Board summary"></section>
+
+  <section class="toolbar" aria-label="Board controls">
+    <input id="q" type="search" placeholder="Search name or slug…" autocomplete="off">
+    <select id="f-cat" aria-label="Category filter"><option value="">All categories</option></select>
+    <select id="f-chain" aria-label="Chain filter"><option value="">All chains</option></select>
+    <select id="f-verdict" aria-label="Verdict filter">
+      <option value="">All verdicts</option><option>FARM</option><option>MARGINAL</option><option>SKIP</option>
+    </select>
+    <label class="check"><input id="f-watch" type="checkbox"> Watchlist only</label>
+    <select id="f-sort" aria-label="Sort board">
+      <option value="implied">Sort: implied value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="odds">Sort: launch odds</option>
+      <option value="change">Sort: 7-day change</option>
+      <option value="age">Sort: age without token</option>
+    </select>
+  </section>
+
+  <section id="detail" class="detail" hidden></section>
+
+  <section class="board-wrap">
+    <table id="board">
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+        <th data-k="tvl" class="num">TVL</th><th data-k="change" class="num">7d</th>
+        <th data-k="age" class="num">Age</th><th data-k="odds" class="num">Odds 2y</th>
+        <th data-k="launch" class="num">Launch value</th><th data-k="implied" class="num">Implied</th>
+        <th data-k="verdict">Verdict</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="count" id="count"></p>
+  </section>
+
+  <section class="method" id="methodology">
+    <h2>Methodology — everything on this page is computed, nothing is asserted</h2>
+    <div id="method-body"></div>
+  </section>
+
+  <section class="evidence">
+    <h2>Evidence — what was tested, what was not hidden</h2>
+    <div id="evidence-body"></div>
+  </section>
+
+  <section class="integrity">
+    <h2>Integrity strip</h2>
+    <div id="integrity-body"></div>
+    <p class="fine">All figures are computed from the sealed snapshot dated 14 November 2026. Two runs of the program write byte-identical files. “Records no token” means the snapshot lists no token for the protocol; a listed protocol may still carry a token the snapshot does not record. Farm plans are illustrative: the $5,000 ticket, 5% drop share, 26-week horizon, 4% T-bill rate and per-chain gas prices are stated assumptions, not snapshot facts. Nothing here is financial advice.</p>
+  </section>
+</main>
+
+<footer><p>Token Radar v7 · built for make.fun's “Build the best token launch radar” bounty · dashboard source is the entry; the board is the ranking.</p></footer>
+
+<script src="zz-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
